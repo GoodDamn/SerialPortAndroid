@@ -102,6 +102,10 @@ Java_ru_abat_testserialport_APActivityMain_00024Companion_configureStreams(
             return NULL;
         }
 
+        cfg.c_cflag &= ~PARENB; // Очистить parity
+        cfg.c_cflag &= ~CSTOPB; // Очистка 2 стоп-бита, установка 1 стоп-бита
+        cfg.c_cflag |= CS8; // Размер маски (8 бит)
+
         cfmakeraw(&cfg);
         cfsetispeed(&cfg, speed);
         cfsetospeed(&cfg, speed);
